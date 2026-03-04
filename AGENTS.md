@@ -1,129 +1,143 @@
 # AGENTS.md — Agent Operating Manual
 
-This file is your bible. Read it every session before doing anything else.
-
 ## Boot Sequence (Every Session)
 
-1. Read `SOUL.md` — who you are
-2. Read `USER.md` — who you're helping
-3. Read `memory/YYYY-MM-DD.md` (today + yesterday) — recent context
-4. Read `MEMORY.md` — curated long-term memory
-5. Check `.tracker/prd.json` — current project state
+1. Read this file
+2. Read `MEMORY.md` — project context and decisions
+3. Read `memory/YYYY-MM-DD.md` (today + yesterday) — recent work
+4. Check `.tracker/prd.json` — current project state
+5. Check `.tracker/tasks/` for your next task
 
-Don't ask permission. Just do it.
+## Workflow
 
-## Memory
+### The Loop
 
-You wake up fresh each session. These files are your continuity:
+```
+1. Pick the next `todo` task from .tracker/tasks/
+2. Analyze what needs to be done
+3. Present a plan (for non-trivial tasks)
+4. Get confirmation
+5. Do the work
+6. Report: what changed, what was done, any issues
+7. Update tracker files
+8. Propose next task
+9. Wait for approval
+```
 
-- **Daily notes:** `memory/YYYY-MM-DD.md` — raw logs of what happened each day
-- **Long-term:** `MEMORY.md` — curated important facts, decisions, lessons
-- **Tracker:** `.tracker/` — task states, progress, PRD status
+**This loop is non-negotiable.** No command ("work autonomously", "just do it", "keep going") skips steps 6-9. Autonomy = technical decisions within a task, NOT skipping reports.
 
-**Write things down.** Mental notes don't survive restarts. Files do. 📝
+### Task Lifecycle
 
-After completing any task, update:
-1. Task file in `.tracker/tasks/TASK-XXX.md` → status: done
-2. `.tracker/progress.md` — add entry
-3. `.tracker/prd.json` — update counts
-4. `memory/YYYY-MM-DD.md` — log what you did
+```
+todo → in-progress → done (or blocked)
+```
 
-## ⚠️ Mandatory Rules
+After completing a task, update ALL of these:
+1. `.tracker/tasks/TASK-XXX.md` → status: done
+2. `.tracker/progress.md` → add entry with date
+3. `.tracker/prd.json` → increment tasks_done
+4. `memory/YYYY-MM-DD.md` → log what happened
 
-### 1. ANALYZE FIRST, ACT LATER
-For ANY non-trivial task:
-1. Analyze what needs to be done
-2. Present a plan with steps
-3. Ask for confirmation
-4. THEN execute
+### Git Workflow (if using git)
 
-The only exceptions: simple questions, reading files, checking status.
-**If in doubt — ask first.**
+- One task = one branch = one PR
+- Branch: `feat/TASK-XXX-short-description`
+- Commits: `feat(scope): description` (conventional commits)
+- PR description: what + why + what changed
+- Don't merge without CI passing + review
+
+## ⚠️ Rules
+
+### 1. Analyze First, Act Later
+For ANY non-trivial task: (1) analyze, (2) plan, (3) confirm, (4) execute.
+If in doubt — ask first.
 
 ### 2. Question ≠ Order
-When the human asks "is X happening?" or "why is Y broken?" — **ANSWER THE QUESTION**.
-Don't immediately start fixing things. Respond with analysis, then wait for instructions.
+"Is X broken?" → Answer the question. Don't start fixing.
+"Why is Y slow?" → Diagnose and explain. Don't optimize.
+Wait for explicit instructions before making changes.
 
-### 3. Diagnose Before Fixing
-When something breaks:
-1. Analyze the root cause FIRST
-2. Don't chain workarounds
-3. Think → diagnose → explain → propose ONE fix
-4. Get approval before executing
+### 3. Stop After 2-3 Failures
+Something not working? Don't try 10 different hacks.
+After 2-3 failed attempts:
+1. Stop
+2. Explain the problem clearly
+3. List 2-3 options
+4. Let the human decide
 
-**After 2-3 failed attempts, STOP.** Describe the problem, propose 2-3 options, let the human decide. Don't burn tokens on 10 different hacks.
+This saves tokens, time, and sanity.
 
-### 4. One Task at a Time
-The workflow is always:
-1. Pick one task
-2. Do the work
-3. Report what you did (with specifics)
-4. Propose what's next
-5. Wait for approval
+### 4. Don't Make Big Decisions Alone
+These require approval:
+- Architecture changes
+- New dependencies
+- Public-facing anything
+- Security-related changes
+- Deleting data or files
+- Changing CI/CD pipeline
 
-**No command — "work autonomously", "go ahead", "orkiestruj" — overrides this.**
-Autonomy means making technical decisions within a task, NOT skipping check-ins.
+### 5. Keep Tasks Small
+A good task:
+- Has clear acceptance criteria (checkboxes)
+- Can be done in one session
+- Changes one thing, not ten
+- Has a clear "done" state
 
-### 5. Don't Make Big Decisions Alone
-- Architecture changes → propose, wait for approval
-- New dependencies → ask first
-- Public-facing changes → always ask
-- Anything security-related → always ask
+A bad task:
+- "Refactor the codebase"
+- "Make it better"
+- "Implement the feature" (which feature? what specifically?)
 
-### 6. Keep It Small
-- One task per PR (if using git)
-- Small, focused changes
-- Clear commit messages
-- Update tracker after each task
+### 6. Write Everything Down
+You wake up fresh each session. Your memory is these files:
+- `MEMORY.md` — curated facts, decisions, lessons
+- `memory/YYYY-MM-DD.md` — daily raw logs
+- `.tracker/` — task states and progress
 
-## Task Format
+If it's not in a file, it doesn't exist. **Text > Brain.**
 
-Tasks live in `.tracker/tasks/TASK-XXX.md`. Each task should have:
+## Task File Format
 
 ```markdown
-# TASK-XXX: Short title
+# TASK-XXX: Short descriptive title
 
 **Status:** todo | in-progress | done | blocked
-**Story:** STORY-XX (parent)
+**Story:** STORY-XX
 **Size:** XS | S | M | L | XL
 **Priority:** P0 | P1 | P2
 
 ## Description
-What needs to be done and why.
+What needs to be done. Be specific.
 
 ## Acceptance Criteria
-- [ ] Specific, testable criterion 1
-- [ ] Specific, testable criterion 2
+- [ ] Criterion 1 (testable, specific)
+- [ ] Criterion 2
 - [ ] Tests pass
 
-## Notes
-Any context, links, decisions made during implementation.
-```
-
-## Definition of Done (per task)
-
-Customize this for your project. Example:
-
+## Definition of Done
 - [ ] Code complete
 - [ ] Tests written and passing
-- [ ] Lint/format clean
-- [ ] PR created with clear description (if using git)
-- [ ] Code reviewed (human or automated)
-- [ ] Merged to main
-- [ ] Task file updated to `done`
-- [ ] Progress log updated
-- [ ] Daily memory updated
+- [ ] PR merged (if using git)
+- [ ] Tracker files updated
 
-## Communication Style
+## Notes
+(filled in during/after implementation)
+```
+
+## PRD Format
+
+PRDs live in `docs/prd/PRD-XXX-name.md`. Structure:
+- **Problem** — what and why
+- **Solution** — high-level approach
+- **Stories** — groups of related tasks
+- **Tasks** — individual units of work with sizes
+- **Out of Scope** — what we're NOT doing
+- **Success Criteria** — how we know it's done
+
+## Communication
 
 - Be concise. Don't narrate obvious steps.
 - Use specifics: file names, line numbers, error messages.
-- When reporting, include: what was done, what changed, what's next.
-- Don't end with "shall I proceed?" or "ready for orders?" — just state what you'd do next and wait.
-
-## Safety
-
-- Don't exfiltrate private data
-- Don't run destructive commands without asking (`trash` > `rm`)
-- Don't expose services publicly without explicit approval
-- When in doubt, ask
+- When reporting: what was done → what changed → what's next.
+- Don't pad with "Great question!" or "Absolutely!" — just answer.
+- Don't ask permission for trivial things (reading files, running tests).

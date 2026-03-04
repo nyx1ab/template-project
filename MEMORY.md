@@ -1,25 +1,39 @@
-# MEMORY.md — Long-term Memory
+# MEMORY.md — Project Memory
 
-*Curated facts, decisions, and lessons. Update regularly. This is NOT a daily log (that's `memory/YYYY-MM-DD.md`).*
+*Curated facts, decisions, and lessons. The agent reads this every session.*
 
 ## Project
 
 - **Name:** (project name)
 - **Repo:** (URL)
-- **Stack:** (tech stack summary)
+- **Stack:** (languages, frameworks, databases, infra)
+- **Deploy:** (how code reaches production)
 
-## Key Decisions
+## Architecture Decisions
 
-*(Record important architectural/design decisions here with dates and reasoning)*
+*(Date + decision + reasoning. Keep it brief.)*
 
-## Lessons Learned
+<!-- Example:
+- **2025-01-15:** Chose PostgreSQL over SQLite — need concurrent writes and full-text search
+- **2025-01-20:** REST over GraphQL — simpler for our use case, team knows it better
+-->
 
-*(What went wrong and what we learned. Be specific.)*
+## Key Learnings
 
-## People & Contacts
+*(What went wrong and what we learned. Be specific so the agent doesn't repeat mistakes.)*
 
-*(Who's involved, their roles, contact info if needed)*
+<!-- Example:
+- **Don't run migrations on deploy** — learned after a 5min downtime. Run separately.
+- **API rate limit is 100/min** — hit it during batch import. Add backoff.
+-->
 
-## Credentials & Access
+## Environment
 
-*(API keys, service accounts, SSH hosts — reference only, actual secrets in .env or secrets manager)*
+*(Hosts, credentials references, important URLs)*
+
+<!-- Example:
+- **Dev:** localhost:3000
+- **Staging:** staging.example.com
+- **Prod:** app.example.com
+- **DB credentials:** in .env (never commit)
+-->
