@@ -1,0 +1,29 @@
+{
+  "project": "my-project",
+  "prds": [
+    {
+      "id": "PRD-001",
+      "title": "Example Feature",
+      "status": "draft",
+      "stories": [
+        {
+          "id": "STORY-01",
+          "title": "Backend API",
+          "status": "todo",
+          "tasks_total": 4,
+          "tasks_done": 0
+        },
+        {
+          "id": "STORY-02",
+          "title": "Frontend UI",
+          "status": "todo",
+          "tasks_total": 4,
+          "tasks_done": 0
+        }
+      ],
+      "tasks_total": 8,
+      "tasks_done": 0,
+      "tasks_blocked": 0
+    }
+  ]
+}
