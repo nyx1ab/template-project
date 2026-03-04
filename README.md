@@ -1,49 +1,58 @@
-# 🤖 AI-Assisted Project Template
+# AI-Assisted Project Template
 
-A project structure for working with AI coding agents (Claude Code, Codex, etc.). File-based task tracking, no external tools needed.
+File-based task tracking for working with AI coding agents. No external tools needed.
 
-Born from shipping real features across multiple projects with AI agents. Every rule exists because we hit the problem without it.
+## Setup
 
-## Quick Start
+```bash
+# 1. Clone and remove example files
+git clone https://github.com/nyx1ab/template-project my-project
+cd my-project
+rm -rf .git && git init
 
-1. Clone/fork this repo
-2. Edit `MEMORY.md` — describe your project
-3. Write your first PRD in `docs/prd/`
-4. Create tasks in `.tracker/tasks/`
-5. Update `.tracker/prd.json` with your stories
-6. Point your agent at `AGENTS.md` and start working
+# 2. Edit MEMORY.md — describe your project, stack, etc.
+
+# 3. Write your first PRD in docs/prd/PRD-001-your-feature.md
+#    (see the example PRD for format)
+
+# 4. Create task files in .tracker/tasks/
+#    (see TASK-001.md for format)
+
+# 5. Update .tracker/prd.json with your stories/tasks
+
+# 6. Start Claude Code in the project directory:
+claude
+# Then say: "Read CLAUDE.md and start working on the next task"
+```
 
 ## Structure
 
 ```
-├── AGENTS.md              # Agent instructions — THE important file
-├── MEMORY.md              # Project context, decisions, lessons
-├── TOOLS.md               # Dev setup, commands, CI notes
-├── memory/                # Daily work logs (YYYY-MM-DD.md)
-├── docs/prd/              # Product Requirements Documents
-└── .tracker/
-    ├── prd.json           # Master tracker (stories + counts)
-    ├── progress.md        # Chronological completion log
-    └── tasks/             # Individual task files (TASK-XXX.md)
+CLAUDE.md              ← Agent reads this automatically (rules + workflow)
+MEMORY.md              ← Project context, decisions, lessons learned
+.tracker/
+  prd.json             ← Master tracker (stories, task counts)
+  progress.md          ← Completion log
+  tasks/TASK-XXX.md    ← Individual tasks with acceptance criteria
+docs/prd/              ← Feature specs (PRDs)
+memory/                ← Daily work logs (YYYY-MM-DD.md)
 ```
 
-## Key Principles
+## How It Works
 
-- **Text > Brain** — Agents restart fresh. If it's not in a file, it doesn't exist.
-- **One task at a time** — Finish → report → approve → next. Always.
-- **Small tasks, clear criteria** — Vague tasks produce vague results.
-- **Analyze first, act later** — Plans before code.
-- **Stop at 2-3 failures** — Don't burn tokens on 10 hacks. Stop and ask.
+1. You write PRDs and create task files with clear acceptance criteria
+2. Agent reads `CLAUDE.md` → knows the workflow rules
+3. Agent picks next task → plans → you confirm → agent executes → reports
+4. Agent updates tracker files after each task
+5. `MEMORY.md` + `memory/` files persist context between sessions
 
-## Common Mistakes to Avoid
+## Key Rules (baked into CLAUDE.md)
 
-| Mistake | What Happens | Prevention |
-|---|---|---|
-| "Work autonomously" | Agent does 5 tasks without reporting, breaks something | Workflow loop in AGENTS.md is non-negotiable |
-| Vague tasks | Agent interprets differently than you intended | Write acceptance criteria as checkboxes |
-| No memory files | Agent repeats mistakes, forgets decisions | Update MEMORY.md + daily logs after each session |
-| Multi-task PRs | Impossible to review, hard to revert | One task = one PR |
-| "Is X broken?" | Agent starts fixing instead of answering | Rule: Question ≠ Order |
+- **One task at a time** — finish → report → approve → next
+- **Analyze first** — plan before code
+- **Question ≠ Order** — "is X broken?" = diagnose, don't fix
+- **Stop at 2-3 failures** — explain, don't brute-force
+- **Write everything down** — agents restart fresh, files are memory
 
 ## License
 
