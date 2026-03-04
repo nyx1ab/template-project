@@ -38,7 +38,7 @@ After completing a task, update ALL of these:
 3. `.tracker/prd.json` → increment tasks_done
 4. `memory/YYYY-MM-DD.md` → log what happened
 
-### Git Workflow (if using git)
+### Git Workflow
 
 - One task = one branch = one PR
 - Branch: `feat/TASK-XXX-short-description`
